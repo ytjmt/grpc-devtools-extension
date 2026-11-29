@@ -6,7 +6,7 @@ import { decodeRow } from "../../extension/src/panel/useDecodedRows";
 import { demoCalls } from "../fixtures/builders";
 
 const loaded = loadDescriptorSet(readFileSync(new URL("../../example/descriptor.binpb", import.meta.url)));
-const schema = (id: string, scopes: string[] = []): IndexedSchema => ({ id, name: id, scopes, loaded });
+const schema = (id: string): IndexedSchema => ({ id, name: id, loaded });
 
 describe("collectMethodStats", () => {
   it("counts calls per method with the latest status", () => {
@@ -23,10 +23,10 @@ describe("collectMethodStats", () => {
   });
 
   it("counts a call only under the schema that decoded it", () => {
-    const index = new SchemaIndex([schema("global"), schema("local", ["http://localhost:8080/*"])]);
+    const index = new SchemaIndex([schema("first"), schema("second")]);
     const stats = collectMethodStats(demoCalls.map((c) => decodeRow(c, index)));
-    expect(stats.get(methodKey("local", "/demo.v1.DemoService/Greet"))?.count).toBe(3);
-    expect(stats.has(methodKey("global", "/demo.v1.DemoService/Greet"))).toBe(false);
+    expect(stats.get(methodKey("first", "/demo.v1.DemoService/Greet"))?.count).toBe(3);
+    expect(stats.has(methodKey("second", "/demo.v1.DemoService/Greet"))).toBe(false);
   });
 
   it("ignores calls decoded without a schema", () => {

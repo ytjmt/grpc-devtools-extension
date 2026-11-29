@@ -59,11 +59,9 @@ export function CallDetail({
             ))}
             {!call.schemaFound && call.codec === "proto" && tab !== "headers" && (
               <div className="warning" role="note">
-                {call.outOfScopeSchemas.length
-                  ? t("detail.outOfScope", { service: call.service, schemas: call.outOfScopeSchemas.join(", ") })
-                  : t("detail.noSchema", { service: call.service })}{" "}
+                {t("detail.noSchema", { service: call.service })}{" "}
                 <a href="#" onClick={(e) => (e.preventDefault(), onOpenSchemas())}>
-                  {call.outOfScopeSchemas.length ? t("detail.editScope") : t("detail.registerSchema")}
+                  {t("detail.registerSchema")}
                 </a>
               </div>
             )}

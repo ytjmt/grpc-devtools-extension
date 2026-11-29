@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { errorText, LocalizedError } from "../i18n";
+import { errorText } from "../i18n";
 import { loadDescriptorSet, SchemaIndex, type IndexedSchema, type LoadedSchema } from "../core/schema";
-import { defaultScopeFor, isValidScope } from "../core/scope";
 import type { SchemaSource } from "../core/storage";
 import type { SchemaBackend } from "./schemaBackend";
 
@@ -52,19 +51,13 @@ function useSchemaIndex(entries: SchemaEntry[]): SchemaIndex {
   const prev = useRef<{ schemas: IndexedSchema[]; index: SchemaIndex }>(undefined);
   return useMemo(() => {
     const schemas = entries.flatMap(({ source, loaded }) =>
-      source.enabled && loaded ? [{ id: source.id, name: source.name, scopes: source.scopes ?? [], loaded }] : [],
+      source.enabled && loaded ? [{ id: source.id, name: source.name, loaded }] : [],
     );
     const p = prev.current;
     const same =
       p !== undefined &&
       p.schemas.length === schemas.length &&
-      p.schemas.every(
-        (s, i) =>
-          s.id === schemas[i].id &&
-          s.name === schemas[i].name &&
-          s.loaded === schemas[i].loaded &&
-          s.scopes.join("\n") === schemas[i].scopes.join("\n"),
-      );
+      p.schemas.every((s, i) => s.id === schemas[i].id && s.name === schemas[i].name && s.loaded === schemas[i].loaded);
     if (same) return p.index;
     const index = new SchemaIndex(schemas);
     prev.current = { schemas, index };
@@ -151,8 +144,6 @@ export function useSchemas(backend: SchemaBackend) {
             url,
             bytes,
             enabled: true,
-            // Usually the dev server that serves the descriptor also serves the API.
-            scopes: [defaultScopeFor(url)],
             updatedAt: backend.now(),
           });
         }),
@@ -163,13 +154,6 @@ export function useSchemas(backend: SchemaBackend) {
           await backend.put({ ...source, name: file.name, bytes, updatedAt: backend.now() });
         }),
       refresh: (source: SchemaSource) => run(() => fetchUrl(source)),
-      setScopes: (source: SchemaSource, scopes: string[]) =>
-        run(async () => {
-          const invalid = scopes.filter((s) => !isValidScope(s));
-          if (invalid.length)
-            throw new LocalizedError({ key: "schemas.invalidScope", params: { scopes: invalid.join(", ") } });
-          await backend.put({ ...source, scopes });
-        }),
       toggle: (source: SchemaSource) => run(() => backend.put({ ...source, enabled: !source.enabled })),
       remove: (source: SchemaSource) => run(() => backend.remove(source.id)),
     }),

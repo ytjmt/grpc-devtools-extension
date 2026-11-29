@@ -166,71 +166,8 @@ describe("Panel errors", () => {
   });
 });
 
-describe("schema scopes", () => {
-  const scopesText = () => (document.querySelector(".scopes") as HTMLElement).innerText;
-
-  it("defaults URL schemas to the descriptor's origin", async () => {
-    const url = "http://localhost:8080/_devtools/descriptor.binpb";
-    const { sources } = await renderPanel({ urls: { [url]: await loadDescriptor(descriptorUrl) } });
-    await page.getByRole("button", { name: "Schemas (0)" }).click();
-    await page.getByRole("textbox").last().fill(url);
-    await page.getByRole("button", { name: "Add from URL" }).click();
-    await expect.element(page.getByText("http://localhost:8080/*", { exact: true })).toBeVisible();
-    expect([...sources.values()][0].scopes).toEqual(["http://localhost:8080/*"]);
-  });
-
-  it("edits scopes and keeps the editor open on invalid input", async () => {
-    const { sources } = await renderPanel({ sources: [await demoSchemaSource()] });
-    await openManage(1);
-    expect(scopesText()).toContain("All requests");
-
-    await page.getByRole("button", { name: "Edit" }).click();
-    await page.getByLabelText("Applies to").fill("localhost:8080");
-    await page.getByRole("button", { name: "Save" }).click();
-    await expect.element(page.getByRole("alert")).toMatchTextContent("Invalid URL pattern: localhost:8080");
-    await expect.element(page.getByLabelText("Applies to")).toBeVisible();
-
-    await page.getByLabelText("Applies to").fill("http://localhost:8080\nhttps://*.stg.example.com/*");
-    await page.getByRole("button", { name: "Save" }).click();
-    await expect.element(page.getByText("https://*.stg.example.com/*", { exact: true })).toBeVisible();
-    expect(sources.get("demo")?.scopes).toEqual(["http://localhost:8080/*", "https://*.stg.example.com/*"]);
-  });
-
-  it("explains when a schema exists but its scope excludes the request", async () => {
-    await renderPanel({
-      calls: demoCalls,
-      sources: [await demoSchemaSource({ name: "stg.binpb", scopes: ["https://*.stg.example.com/*"] })],
-    });
-    await expect.element(page.getByRole("button", { name: "Schemas (1)" })).toBeVisible();
-    await page.elementLocator(document.querySelector('tr[data-method="Greet"][data-transport="grpc-web"]')!).click();
-    await expect
-      .element(page.getByRole("note"))
-      .toMatchTextContent(
-        "demo.v1.DemoService is defined in stg.binpb, but its scope does not include this request URL.",
-      );
-    await page.getByRole("link", { name: "Edit scopes" }).click();
-    await expect.element(page.getByText("https://*.stg.example.com/*", { exact: true })).toBeVisible();
-  });
-
-  it("uses a scoped schema over an unscoped fallback without warnings", async () => {
-    await renderPanel({
-      calls: demoCalls,
-      sources: [
-        await demoSchemaSource({ id: "a", name: "a-global.binpb" }),
-        await demoSchemaSource({ id: "b", name: "b-local.binpb", scopes: ["http://localhost:8080/*"] }),
-      ],
-    });
-    await expect.element(page.getByRole("button", { name: "Schemas (2)" })).toBeVisible();
-    await page.elementLocator(document.querySelector('tr[data-method="Greet"][data-transport="grpc-web"]')!).click();
-    await page.getByRole("button", { name: "Headers", exact: true }).click();
-    await expect.element(page.getByText("b-local.binpb", { exact: true })).toBeVisible();
-    expect(document.querySelectorAll('[role="note"]')).toHaveLength(0);
-
-    await openManage(2);
-    expect(document.querySelectorAll('[role="note"]')).toHaveLength(0);
-  });
-
-  it("warns when two schemas define a service for the same requests", async () => {
+describe("duplicate schemas", () => {
+  it("warns when two schemas define the same service", async () => {
     await renderPanel({
       calls: demoCalls,
       sources: [
@@ -248,7 +185,7 @@ describe("schema scopes", () => {
     await expect
       .element(page.getByRole("note").first())
       .toMatchTextContent(
-        "b.binpb also defines demo.v1.DemoService, shop.v1.CatalogService, shop.v1.OrderService for the same requests",
+        "b.binpb also defines demo.v1.DemoService, shop.v1.CatalogService, shop.v1.OrderService; the schema listed first is used",
       );
   });
 });

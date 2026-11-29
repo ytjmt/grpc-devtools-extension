@@ -3,8 +3,7 @@ import { page } from "vite-plus/test/browser";
 import type { SchemaSource } from "../../extension/src/core/storage";
 import type { RawCall } from "../../extension/src/core/types";
 import { demoCalls, shopCalls, syntheticCalls } from "../fixtures/builders";
-import { loadDescriptor } from "../support/fakeSchemaBackend";
-import { demoSchemaSource, descriptorUrl, renderPanel } from "../support/renderPanel";
+import { demoSchemaSource, renderPanel } from "../support/renderPanel";
 
 type Theme = "light" | "dark";
 
@@ -14,7 +13,7 @@ async function shot(
     theme: Theme;
     calls?: RawCall[];
     withSchema?: boolean;
-    /** Replaces the default single unscoped demo schema. */
+    /** Replaces the default single demo schema. */
     sources?: SchemaSource[];
     /** Descriptors served to URL schemas when they refresh on open. */
     urls?: Record<string, ArrayBuffer>;
@@ -240,26 +239,7 @@ describe("light theme details", () => {
   test("unknown fields warning", () =>
     shot("detail-unknown-fields", { theme, calls: [syntheticCalls.unknownFields()], act: selectRow("Greet") }));
 
-  test("schemas scoped per environment", async () => {
-    const stgUrl = "https://stg.example.com/_devtools/descriptor.binpb";
-    return shot("schemas-scoped", {
-      theme,
-      sources: [
-        await demoSchemaSource({ id: "a", name: "local.binpb", scopes: ["http://localhost:8080/*"] }),
-        await demoSchemaSource({
-          id: "b",
-          name: stgUrl,
-          kind: "url",
-          url: stgUrl,
-          scopes: ["https://*.stg.example.com/*", "https://stg.example.com/*"],
-        }),
-      ],
-      urls: { [stgUrl]: await loadDescriptor(descriptorUrl) },
-      act: () => openManage(2),
-    });
-  });
-
-  test("schemas defining the same service for the same requests", async () =>
+  test("schemas defining the same service", async () =>
     shot("schemas-duplicate", {
       theme,
       sources: [
@@ -267,22 +247,5 @@ describe("light theme details", () => {
         await demoSchemaSource({ id: "b", name: "api-v1-old.binpb" }),
       ],
       act: () => openManage(2),
-    }));
-
-  test("scope editor", () =>
-    shot("schemas-scope-editor", {
-      theme,
-      act: async () => {
-        await openManage(1);
-        await page.getByRole("button", { name: "Edit" }).click();
-        await page.getByLabelText("Applies to").fill("http://localhost:8080/*\nhttps://*.stg.example.com/*");
-      },
-    }));
-
-  test("schema out of scope", async () =>
-    shot("detail-out-of-scope", {
-      theme,
-      sources: [await demoSchemaSource({ name: "stg.binpb", scopes: ["https://*.stg.example.com/*"] })],
-      act: selectRow("Greet", "grpc-web"),
     }));
 });
