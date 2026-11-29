@@ -12,7 +12,6 @@ import {
 } from "@bufbuild/protobuf";
 import * as wkt from "@bufbuild/protobuf/wkt";
 import { LocalizedError } from "../i18n";
-import { matchesScope } from "./scope";
 import { FileDescriptorSetSchema, type FileDescriptorProto } from "@bufbuild/protobuf/wkt";
 
 /** Well-known types bundled with protobuf-es, used when a descriptor set omits them. */
@@ -99,78 +98,46 @@ function preferFirstAlias(desc: DescEnum) {
 export interface IndexedSchema {
   id: string;
   name: string;
-  /** Request-URL patterns this schema applies to; empty = every request. */
-  scopes: string[];
   loaded: LoadedSchema;
 }
 
 export interface Resolution {
-  /** Applicable schemas merged, higher priority winning; used for Any / error details too. */
+  /** All schemas merged, earlier ones winning; used for Any / error details too. */
   registry: Registry;
   method?: DescMethod;
   /** The schema that supplied `method`. */
   schema?: Pick<IndexedSchema, "id" | "name">;
-  /**
-   * Schemas at the same priority as the winner that also define the service:
-   * a real ambiguity, unlike an unscoped fallback overridden by a scoped match.
-   */
+  /** Later schemas that also define the service. */
   shadowed: string[];
-  /** Schemas that define the service but whose scopes exclude this URL. */
-  outOfScope: string[];
 }
 
-/**
- * Looks up schemas for a request. Priority: schemas whose scope matches the
- * request URL, then unscoped schemas; within each group, the given order.
- */
+/** Looks up schemas for a request; the first schema defining the service wins. */
 export class SchemaIndex {
-  private registries = new Map<string, Registry>();
+  private merged?: Registry;
 
   constructor(readonly schemas: IndexedSchema[]) {}
 
-  /** Convenience for a single unscoped schema (tests, previews). */
+  /** Convenience for schemas named by position (tests, previews). */
   static of(...loaded: LoadedSchema[]): SchemaIndex {
-    return new SchemaIndex(loaded.map((l, i) => ({ id: `schema-${i}`, name: `schema-${i}`, scopes: [], loaded: l })));
+    return new SchemaIndex(loaded.map((l, i) => ({ id: `schema-${i}`, name: `schema-${i}`, loaded: l })));
   }
 
   static empty = new SchemaIndex([]);
 
-  /** Applicable schemas grouped by priority: scoped matches, then unscoped. */
-  private tiers(url: string): IndexedSchema[][] {
-    return [
-      this.schemas.filter((s) => s.scopes.some((p) => matchesScope(p, url))),
-      this.schemas.filter((s) => s.scopes.length === 0),
-    ];
-  }
-
-  resolve(url: string, service: string, method: string): Resolution {
-    const tiers = this.tiers(url);
-    const applicable = tiers.flat();
-    const defines = (s: IndexedSchema) => s.loaded.registry.getService(service) !== undefined;
-    const tier = tiers.find((t) => t.some(defines)) ?? [];
-    const [winner, ...shadowed] = tier.filter(defines);
+  resolve(service: string, method: string): Resolution {
+    const [winner, ...shadowed] = this.schemas.filter((s) => s.loaded.registry.getService(service));
     const desc: DescService | undefined = winner?.loaded.registry.getService(service);
     return {
-      registry: this.registryFor(applicable),
+      registry: this.registry,
       method: desc?.methods.find((m) => m.name === method),
       schema: winner && { id: winner.id, name: winner.name },
       shadowed: shadowed.map((s) => s.name),
-      outOfScope: winner
-        ? []
-        : this.schemas
-            .filter((s) => !applicable.includes(s) && s.loaded.registry.getService(service))
-            .map((s) => s.name),
     };
   }
 
-  private registryFor(applicable: IndexedSchema[]): Registry {
-    const key = applicable.map((s) => s.id).join("\0");
-    let registry = this.registries.get(key);
-    if (!registry) {
-      // createRegistry lets later inputs override earlier ones, so add lowest priority first.
-      registry = createRegistry(...BUNDLED.values(), ...[...applicable].reverse().map((s) => s.loaded.registry));
-      this.registries.set(key, registry);
-    }
-    return registry;
+  private get registry(): Registry {
+    // createRegistry lets later inputs override earlier ones, so add lowest priority first.
+    this.merged ??= createRegistry(...BUNDLED.values(), ...[...this.schemas].reverse().map((s) => s.loaded.registry));
+    return this.merged;
   }
 }

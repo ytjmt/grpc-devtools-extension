@@ -31,8 +31,6 @@ export const en = {
   "detail.decodeFailed": "Failed to decode: {error}",
   "detail.noSchema": "No schema is registered for {service}, so fields are shown by number.",
   "detail.registerSchema": "Register a schema",
-  "detail.outOfScope": "{service} is defined in {schemas}, but its scope does not include this request URL.",
-  "detail.editScope": "Edit scopes",
   "detail.schema": "Schema",
   "detail.general": "General",
   "detail.responseHeaders": "Response headers",
@@ -70,17 +68,8 @@ export const en = {
   "schemas.permissionDenied": "Access to {origin} was not granted",
   "schemas.dismissError": "Dismiss",
   "schemas.enable": "Enable {name}",
-  "schemas.scopes": "Applies to",
-  "schemas.scopesAll": "All requests",
-  "schemas.scopesPlaceholder":
-    "Request URL patterns, one per line (e.g. http://localhost:8080/*). Empty = all requests.",
-  "schemas.editScopes": "Edit",
-  "schemas.saveScopes": "Save",
-  "schemas.cancel": "Cancel",
-  "schemas.invalidScope":
-    "Invalid URL pattern: {scopes}. Use e.g. https://api.example.com/* or http://localhost:8080/*",
   "schemas.duplicateServices":
-    "{schemas} also defines {services} for the same requests; the schema listed first is used. Give them different scopes to choose per URL.",
+    "{schemas} also defines {services}; the schema listed first is used. Disable one to choose.",
 
   // Schemas view tabs and browser
   "schemas.tab.browse": "Browse",

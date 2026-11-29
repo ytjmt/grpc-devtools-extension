@@ -46,7 +46,7 @@ protoc -I proto --include_imports --descriptor_set_out=descriptor.binpb $(find p
 - **Add a file**: drop or choose the file. Use **Replace** after regenerating it.
 - **Add from URL**: point to a descriptor your dev server serves. It is re-fetched each time the panel opens.
 
-Each schema can be limited to request URLs with **Applies to** patterns, such as `http://localhost:8080/*` or `https://*.stg.example.com/*`. This lets different environments or services use different versions of the same proto. Patterns are matched against the request URL, not the page URL. Schemas whose pattern matches a request take priority over schemas without patterns. Schemas added from a URL default to that URL's origin.
+If more than one enabled schema defines a service, the first one in the list is used. Disable the others to choose.
 
 ## Limitations
 

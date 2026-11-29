@@ -24,7 +24,6 @@ describe("useSchemas", () => {
     const { index, entries } = result.current;
 
     expect(await result.current.refresh(entries[0].source)).toBe(true);
-    expect(await result.current.setScopes(entries[1].source, [])).toBe(true);
     await expect.poll(() => result.current.entries).not.toBe(entries);
     expect(result.current.entries[0].loaded).toBe(entries[0].loaded);
     expect(result.current.index).toBe(index);

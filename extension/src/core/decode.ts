@@ -27,7 +27,7 @@ export function decodeCall(raw: RawCall, schemas: SchemaIndex, bodies: Bodies = 
   if (!detected) throw new Error(`not an RPC: ${raw.url}`);
   const { transport, codec } = detected;
   const { service, method } = splitPath(raw.url);
-  const resolution = schemas.resolve(raw.url, service, method);
+  const resolution = schemas.resolve(service, method);
   const { registry } = resolution;
   const desc = resolution.method;
   const warnings: Text[] = [];
@@ -123,7 +123,6 @@ export function decodeCall(raw: RawCall, schemas: SchemaIndex, bodies: Bodies = 
     schemaFound: desc !== undefined,
     schemaId: resolution.method ? resolution.schema?.id : undefined,
     schemaName: resolution.method ? resolution.schema?.name : undefined,
-    outOfScopeSchemas: resolution.outOfScope,
     requestMessages,
     responseMessages,
     trailers,

@@ -7,8 +7,6 @@ export interface SchemaSource {
   url?: string;
   bytes: ArrayBuffer;
   enabled: boolean;
-  /** Request-URL patterns (see core/scope.ts). Missing or empty = every request. */
-  scopes?: string[];
   updatedAt: number;
 }
 

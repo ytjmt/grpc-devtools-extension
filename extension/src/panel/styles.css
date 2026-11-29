@@ -545,48 +545,6 @@ table.headers td {
   font-family: var(--font-mono);
 }
 
-.scopes {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 4px 8px 0 32px;
-}
-
-.scopes-label {
-  color: var(--muted);
-  line-height: 20px;
-}
-
-.scopes-label::after {
-  content: ":";
-}
-
-.scopes-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.scopes code {
-  font-family: var(--font-mono);
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 1px 4px;
-  line-height: 16px;
-}
-
-.scopes textarea {
-  flex: 1 1 320px;
-  font: 12px var(--font-mono);
-  color: inherit;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 3px 6px;
-}
-
 /* Schemas view: Browse / Manage */
 .schemas-view {
   flex: 1;

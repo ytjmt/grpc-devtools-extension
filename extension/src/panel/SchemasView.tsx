@@ -1,7 +1,6 @@
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { SchemaSource } from "../core/storage";
 import { t } from "../i18n";
-import { parseScopes } from "../core/scope";
 import type { SchemaEntry, useSchemas } from "./useSchemas";
 
 export function SchemasView({ schemas }: { schemas: ReturnType<typeof useSchemas> }) {
@@ -113,16 +112,10 @@ function SchemaCard({
   schemas: ReturnType<typeof useSchemas>;
   onReplace: () => void;
 }) {
-  // Services shared with another enabled schema at the same priority for the same requests.
-  // Scoped-vs-unscoped or disjoint scopes are intentional setups and are not flagged.
-  const scopes = source.scopes ?? [];
-  const sameRequests = (o: SchemaEntry) => {
-    const theirs = o.source.scopes ?? [];
-    return scopes.length === 0 ? theirs.length === 0 : theirs.some((p) => scopes.includes(p));
-  };
+  // Services shared with another enabled schema.
   const duplicates =
     source.enabled && loaded
-      ? others.filter(sameRequests).flatMap((o) => {
+      ? others.flatMap((o) => {
           const shared = loaded.services.filter((svc) => o.loaded?.services.includes(svc));
           return shared.length ? [{ name: o.source.name, shared }] : [];
         })
@@ -150,7 +143,6 @@ function SchemaCard({
         )}
         <button onClick={() => schemas.remove(source)}>{t("schemas.delete")}</button>
       </div>
-      <ScopeEditor scopes={source.scopes ?? []} onSave={(scopes) => schemas.setScopes(source, scopes)} />
       {error && (
         <div className="error" role="alert">
           {error}
@@ -175,55 +167,5 @@ function SchemaCard({
         </div>
       ))}
     </div>
-  );
-}
-
-function ScopeEditor({ scopes, onSave }: { scopes: string[]; onSave: (scopes: string[]) => Promise<boolean> }) {
-  const [draft, setDraft] = useState<string>();
-  const inputId = useId();
-  const label = t("schemas.scopes");
-
-  if (draft === undefined) {
-    return (
-      <div className="scopes">
-        <span className="scopes-label">{label}</span>
-        {scopes.length ? (
-          <span className="scopes-list">
-            {scopes.map((s) => (
-              <code key={s}>{s}</code>
-            ))}
-          </span>
-        ) : (
-          <span className="muted">{t("schemas.scopesAll")}</span>
-        )}
-        <button onClick={() => setDraft(scopes.join("\n"))}>{t("schemas.editScopes")}</button>
-      </div>
-    );
-  }
-
-  return (
-    <form
-      className="scopes editing"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        // Keep the editor open on invalid input so it can be fixed.
-        if (await onSave(parseScopes(draft))) setDraft(undefined);
-      }}
-    >
-      <label className="scopes-label" htmlFor={inputId}>
-        {label}
-      </label>
-      <textarea
-        id={inputId}
-        rows={Math.max(2, draft.split("\n").length)}
-        placeholder={t("schemas.scopesPlaceholder")}
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-      />
-      <button type="submit">{t("schemas.saveScopes")}</button>
-      <button type="button" onClick={() => setDraft(undefined)}>
-        {t("schemas.cancel")}
-      </button>
-    </form>
   );
 }

@@ -5,7 +5,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded compressed c
   {
     "codec": "proto",
     "method": "GetProduct",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/GetProduct",
     "requestMessages": [
       {
@@ -161,7 +160,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded compressed c
   {
     "codec": "proto",
     "method": "WatchInventory",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/WatchInventory",
     "requestMessages": [
       {
@@ -245,7 +243,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded compressed c
   {
     "codec": "proto",
     "method": "ListProducts",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/ListProducts",
     "requestMessages": [
       {
@@ -402,7 +399,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded compressed c
   {
     "codec": "proto",
     "method": "GetProduct",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/GetProduct",
     "requestMessages": [
       {
@@ -551,7 +547,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded compressed c
   {
     "codec": "proto",
     "method": "GetProduct",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/GetProduct",
     "requestMessages": [
       {
@@ -712,7 +707,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "proto",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {
@@ -766,7 +760,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "json",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {
@@ -820,7 +813,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "proto",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {
@@ -881,7 +873,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "proto",
     "method": "Fail",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Fail",
     "requestMessages": [
       {
@@ -931,7 +922,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "proto",
     "method": "Count",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Count",
     "requestMessages": [
       {
@@ -1001,7 +991,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "proto",
     "method": "Count",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Count",
     "requestMessages": [
       {
@@ -1083,7 +1072,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "proto",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {
@@ -1150,7 +1138,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "json",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {
@@ -1204,7 +1191,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "proto",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {
@@ -1278,7 +1264,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "proto",
     "method": "Fail",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Fail",
     "requestMessages": [
       {
@@ -1336,7 +1321,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "proto",
     "method": "Count",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Count",
     "requestMessages": [
       {
@@ -1406,7 +1390,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded demo calls w
   {
     "codec": "proto",
     "method": "Count",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Count",
     "requestMessages": [
       {
@@ -1488,7 +1471,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "proto",
     "method": "ListProducts",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/ListProducts",
     "requestMessages": [
       {
@@ -1668,7 +1650,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "proto",
     "method": "GetProduct",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/GetProduct",
     "requestMessages": [
       {
@@ -1824,7 +1805,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "proto",
     "method": "GetProduct",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/GetProduct",
     "requestMessages": [
       {
@@ -1870,7 +1850,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "json",
     "method": "UpdateProduct",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/UpdateProduct",
     "requestMessages": [
       {
@@ -1937,7 +1916,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "proto",
     "method": "DeleteProduct",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/DeleteProduct",
     "requestMessages": [
       {
@@ -1979,7 +1957,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "proto",
     "method": "GetProduct",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/GetProduct",
     "requestMessages": [
       {
@@ -2018,7 +1995,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "proto",
     "method": "WatchInventory",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.CatalogService/WatchInventory",
     "requestMessages": [
       {
@@ -2109,7 +2085,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "proto",
     "method": "CreateOrder",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.OrderService/CreateOrder",
     "requestMessages": [
       {
@@ -2232,7 +2207,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "json",
     "method": "CreateOrder",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.OrderService/CreateOrder",
     "requestMessages": [
       {
@@ -2286,7 +2260,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "proto",
     "method": "CreateOrder",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.OrderService/CreateOrder",
     "requestMessages": [
       {
@@ -2356,7 +2329,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "proto",
     "method": "GetOrder",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.OrderService/GetOrder",
     "requestMessages": [
       {
@@ -2445,7 +2417,6 @@ exports[`golden: recorded and synthetic fixtures > decodes recorded shop calls w
   {
     "codec": "proto",
     "method": "TrackOrder",
-    "outOfScopeSchemas": [],
     "path": "/shop.v1.OrderService/TrackOrder",
     "requestMessages": [
       {
@@ -2524,7 +2495,6 @@ exports[`golden: recorded and synthetic fixtures > decodes synthetic calls 1`] =
   "compressedFrame": {
     "codec": "proto",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {
@@ -2570,7 +2540,6 @@ exports[`golden: recorded and synthetic fixtures > decodes synthetic calls 1`] =
   "connectGet": {
     "codec": "proto",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {
@@ -2611,7 +2580,6 @@ exports[`golden: recorded and synthetic fixtures > decodes synthetic calls 1`] =
   "connectStreamError": {
     "codec": "proto",
     "method": "Count",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Count",
     "requestMessages": [
       {
@@ -2663,7 +2631,6 @@ exports[`golden: recorded and synthetic fixtures > decodes synthetic calls 1`] =
   "grpcWebText": {
     "codec": "proto",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {
@@ -2711,7 +2678,6 @@ exports[`golden: recorded and synthetic fixtures > decodes synthetic calls 1`] =
   "trailersOnlyError": {
     "codec": "proto",
     "method": "Fail",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Fail",
     "requestMessages": [
       {
@@ -2744,7 +2710,6 @@ exports[`golden: recorded and synthetic fixtures > decodes synthetic calls 1`] =
   "truncatedResponse": {
     "codec": "proto",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {
@@ -2786,7 +2751,6 @@ exports[`golden: recorded and synthetic fixtures > decodes synthetic calls 1`] =
   "unknownFields": {
     "codec": "proto",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {
@@ -2840,7 +2804,6 @@ exports[`golden: recorded and synthetic fixtures > decodes synthetic calls 1`] =
   "withAny": {
     "codec": "proto",
     "method": "Greet",
-    "outOfScopeSchemas": [],
     "path": "/demo.v1.DemoService/Greet",
     "requestMessages": [
       {

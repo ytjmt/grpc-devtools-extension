@@ -67,8 +67,6 @@ export interface DecodedCall {
   /** Id and name of the schema used for decoding, when found. */
   schemaId?: string;
   schemaName?: string;
-  /** Schemas defining this service whose scopes exclude the request URL. */
-  outOfScopeSchemas: string[];
   requestMessages: DecodedMessage[];
   responseMessages: DecodedMessage[];
   trailers: Header[];
