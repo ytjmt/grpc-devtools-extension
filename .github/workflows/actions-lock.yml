@@ -48,4 +48,4 @@ jobs:
       - run: zizmor --format=github .
       - run: shellcheck .claude/hooks/*.sh scripts/*.sh
       - run: gh-actions-lock --verify
-      - run: pnpm dlx --package=renovate@45.3.2 renovate-config-validator --strict
+      - run: pnpm dlx --package=renovate@45.4.0 renovate-config-validator --strict
