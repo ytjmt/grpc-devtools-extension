@@ -4,4 +4,4 @@ inputs:
 plugins:
   - local: ../node_modules/.bin/protoc-gen-es
     out: gen
-    opt: target=ts
+    opt: [target=ts, import_extension=ts, erasable_syntax=true]
