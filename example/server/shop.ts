@@ -8,7 +8,7 @@ import {
   type ValueSchema,
 } from "@bufbuild/protobuf/wkt";
 import { Code, ConnectError, type ConnectRouter } from "@connectrpc/connect";
-import type { MoneySchema } from "../gen/common/v1/money_pb.js";
+import type { MoneySchema } from "../gen/common/v1/money_pb.ts";
 import {
   CatalogService,
   ProductSchema,
@@ -17,9 +17,9 @@ import {
   ProductStatus,
   WatchInventoryResponseSchema,
   type Product,
-} from "../gen/shop/v1/catalog_pb.js";
-import { OutOfStockSchema, ValidationErrorSchema } from "../gen/shop/v1/errors_pb.js";
-import { GiftWrapSchema, OrderSchema, OrderService, OrderState, type Order } from "../gen/shop/v1/order_pb.js";
+} from "../gen/shop/v1/catalog_pb.ts";
+import { OutOfStockSchema, ValidationErrorSchema } from "../gen/shop/v1/errors_pb.ts";
+import { GiftWrapSchema, OrderSchema, OrderService, OrderState, type Order } from "../gen/shop/v1/order_pb.ts";
 
 // Fixed times keep responses (and recorded fixtures) stable across runs.
 const T0 = new Date("2026-01-15T09:30:00Z");

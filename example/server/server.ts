@@ -6,9 +6,9 @@ import { create, createRegistry } from "@bufbuild/protobuf";
 import { anyPack, timestampNow } from "@bufbuild/protobuf/wkt";
 import { Code, ConnectError, type ConnectRouter } from "@connectrpc/connect";
 import { connectNodeAdapter } from "@connectrpc/connect-node";
-import { DemoService, Mood, NoteSchema } from "../gen/demo/v1/demo_pb.js";
-import { GiftWrapSchema } from "../gen/shop/v1/order_pb.js";
-import { shopRoutes } from "./shop.js";
+import { DemoService, Mood, NoteSchema } from "../gen/demo/v1/demo_pb.ts";
+import { GiftWrapSchema } from "../gen/shop/v1/order_pb.ts";
+import { shopRoutes } from "./shop.ts";
 
 const PORT = Number(process.env.PORT ?? 8080);
 // Native gRPC needs HTTP/2; served separately (h2c) for tools like grpcurl.
