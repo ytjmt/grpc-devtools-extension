@@ -1,11 +1,11 @@
 [tools]
 node = "26.14.0"
 pnpm = "12.26.0"
-buf = "1.75.0"
+buf = "1.76.0"
 protoc = "36.2"
 "github:github/gh-actions-lock" = { version = "0.5.1", bin = "gh-actions-lock" }
 "aqua:rhysd/actionlint" = "1.7.12"
-"aqua:koalaman/shellcheck" = "0.11.0"
+"aqua:koalaman/shellcheck" = "0.12.0"
 "aqua:zizmorcore/zizmor" = "1.33.1"
 
 # Puts local bins such as `vp` on PATH, so they run without a global install.
