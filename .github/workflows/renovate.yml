@@ -75,7 +75,7 @@ jobs:
       - if: steps.cache.outputs.cache-matched-key != ''
         run: sudo chown -R 12021:0 /tmp/renovate
 
-      - uses: renovatebot/github-action@v48.0.1
+      - uses: renovatebot/github-action@v48.0.2
         with:
           token: ${{ steps.token.outputs.token }}
           renovate-version: 45.16.2
