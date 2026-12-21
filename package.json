@@ -33,7 +33,7 @@
     "@connectrpc/connect": "2.4.1",
     "@connectrpc/connect-node": "2.4.1",
     "@connectrpc/connect-web": "2.4.1",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@types/chrome": "0.3.10",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
@@ -41,7 +41,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/browser-playwright": "catalog:",
     "fake-indexeddb": "6.2.9",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
     "vitest-browser-react": "2.3.0"
